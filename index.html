@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Feedback Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Student Feedback Portal</h1>
+    <p>Share your feedback and help us improve</p>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="panel">
+      <h2>Welcome</h2>
+      <div class="tabs">
+        <button id="loginTab" class="active">Login</button>
+        <button id="signupTab">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <label for="authName" id="nameLabel" hidden>Full Name</label>
+        <input id="authName" type="text" placeholder="Full Name" hidden>
+
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" placeholder="Enter your email" required>
+
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="Enter password" required minlength="6">
+
+        <button type="submit" id="authSubmit">Login</button>
+        <p id="authMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="welcome-row">
+        <div>
+          <h2 id="welcomeTitle">Dashboard</h2>
+          <p id="userEmail"></p>
+        </div>
+        <button id="logoutBtn" class="secondary">Logout</button>
+      </div>
+
+      <section id="studentPanel" class="panel" hidden>
+        <h2>Submit Feedback</h2>
+        <form id="feedbackForm">
+          <input id="feedbackId" type="hidden">
+
+          <label for="teacher">Teacher Name</label>
+          <input id="teacher" type="text" required placeholder="Enter teacher name">
+
+          <label for="course">Course Name</label>
+          <input id="course" type="text" required placeholder="Enter course name">
+
+          <label for="rating">Rating</label>
+          <select id="rating" required>
+            <option value="">Select rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Needs Improvement</option>
+          </select>
+
+          <label for="feedbackMessage">Your Feedback</label>
+          <textarea id="feedbackMessage" rows="4" required
+            placeholder="Write your feedback here"></textarea>
+
+          <button type="submit" id="feedbackSubmit">Submit Feedback</button>
+          <button type="button" id="cancelEdit" class="secondary" hidden>Cancel Edit</button>
+          <p id="feedbackStatus" class="message"></p>
+        </form>
+      </section>
+
+      <section id="myFeedbackPanel" class="panel" hidden>
+        <h2>My Submissions</h2>
+        <div id="myFeedbackList"></div>
+      </section>
+
+      <section id="adminPanel" class="panel" hidden>
+        <h2>Admin Review Panel</h2>
+        <div id="adminFeedbackList"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Student Feedback Portal</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == "admin";
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow create: if isOwner(userId)
+        && request.resource.data.role == "student"
+        && request.resource.data.email == request.auth.token.email;
+
+      allow read: if isOwner(userId) || isAdmin();
+
+      allow update, delete: if false;
+    }
+
+    match /feedback/{feedbackId} {
+
+      allow create: if signedIn()
+        && request.resource.data.studentId == request.auth.uid
+        && request.resource.data.studentEmail == request.auth.token.email
+        && request.resource.data.status == "pending"
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.teacher is string
+        && request.resource.data.course is string
+        && request.resource.data.message is string;
+
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.studentId == request.auth.uid);
+
+      allow update: if isAdmin()
+        ? request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly([
+              "status",
+              "adminNote",
+              "reviewedAt",
+              "reviewedBy",
+              "updatedAt"
+            ])
+          && request.resource.data.status in [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        : signedIn()
+          && resource.data.studentId == request.auth.uid
+          && resource.data.status == "pending"
+          && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly([
+                "teacher",
+                "course",
+                "rating",
+                "message",
+                "updatedAt"
+              ])
+          && request.resource.data.rating is int
+          && request.resource.data.rating >= 1
+          && request.resource.data.rating <= 5;
+
+      allow delete: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.studentId == request.auth.uid
+          && resource.data.status == "pending"
+        );
+    }
+  }
+}

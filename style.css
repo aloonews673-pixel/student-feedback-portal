@@ -1,0 +1,199 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  color: #263247;
+  line-height: 1.6;
+}
+
+.topbar {
+  background: #173b70;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.topbar h1 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.topbar p {
+  color: #dce8f8;
+}
+
+.container {
+  width: 90%;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+}
+
+h2 {
+  margin-bottom: 18px;
+  color: #173b70;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  background: #e5edf8;
+  color: #173b70;
+}
+
+.tabs button.active {
+  background: #173b70;
+  color: white;
+}
+
+label {
+  display: block;
+  margin: 13px 0 5px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5e2;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #9bbce9;
+  border-color: #3976c5;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  margin-top: 15px;
+  background: #2164b5;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.secondary {
+  background: #68778b;
+}
+
+.message {
+  margin-top: 12px;
+  color: #2164b5;
+  font-size: 14px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.welcome-row p {
+  color: #68778b;
+  overflow-wrap: anywhere;
+}
+
+.feedback-card {
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  padding: 16px;
+  margin-top: 14px;
+  background: #fbfcfe;
+}
+
+.feedback-card h3 {
+  color: #173b70;
+  margin-bottom: 8px;
+}
+
+.feedback-card p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #fff0c2;
+  color: #765400;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.status.approved {
+  background: #d8f5e3;
+  color: #176638;
+}
+
+.status.rejected {
+  background: #ffe0e0;
+  color: #9c2525;
+}
+
+.empty {
+  color: #68778b;
+  padding: 12px 0;
+}
+
+footer {
+  text-align: center;
+  color: #68778b;
+  padding: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .topbar h1 {
+    font-size: 23px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .welcome-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
